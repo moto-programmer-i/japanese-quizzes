@@ -79,5 +79,6 @@ nextElement.addEventListener("click", ev => {
     
     // 次の問題へ
     setVisibility(commentElement, false);
+    setVisibility(nextElement, false);
     setQuestion(currentQuestions[++currentQuestionIndex]);
 });
