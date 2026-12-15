@@ -1,18 +1,62 @@
+export class Option {
+    /** 
+     * 選択肢
+     * @type{string}
+     */
+    o;
+    /** 
+     * 正解ならtrue
+     * @type{boolean?}
+     */
+    c;
+}
+export class Question {
+    /** 
+     * @type{string}
+     */
+    q;
+    /** 
+     * @type{Option[]}
+     */
+    options;
+    /** 
+     * @type{string}
+     */
+    comment;
+}
+
+export class Level {
+    /** 
+     * @type{string}
+     */
+    level;
+    /** 
+     * @type{Question[]}
+     */
+    questions;
+}
+
 export const LEVELS = [
     {
-        "level": "easy",
-        "questions": [
+        level: "easy",
+        questions: [
             {
-                "q": "ありがとう",
-                "options": ["Thank you.", "Good morning.", "Nice to meet you."],
-                "answer": [0],
-                "comment": "\"ありがとう\" and \"Thank you.\" have the exact same meaning."
+                q: "ありがとう",
+                options: [
+                    {o: "Thank you.", c: true},
+                    {o: "Good morning."}, 
+                    {o: "Nice to meet you."}
+                ],
+                comment: "\"ありがとう\" and \"Thank you.\" have the exact same meaning."
             },
             {
                 "q": "どうも。",
-                "options": ["Thanks.", "Hi.", "Nice to meet you."],
-                "answer": [0, 1, 2],
-                "comment": "Surprisingly, \"どうも。\" has many meanings."
+                "options": [
+                    {o: "Thanks.", c: true},
+                    {o: "Hi.", c: true},
+                    {o: "Nice to meet you.", c: true}
+                ],
+                "comment": "Surprisingly, \"どうも。\" has many meanings!"
             }
         ]
     },
@@ -20,10 +64,13 @@ export const LEVELS = [
         "level": "native",
         "questions": [
             {
-                "q": "ありがとう",
-                "options": ["Thank you.", "Good morning.", "Nice to meet you."],
-                "answer": [0],
-                "comment": "\"ありがとう\" and \"Thank you.\" have the exact same meaning."
+                q: "ありがとう",
+                options: [
+                    {o: "Thank you.", c: true},
+                    {o: "Good morning."}, 
+                    {o: "Nice to meet you."}
+                ],
+                comment: "\"ありがとう\" and \"Thank you.\" have the exact same meaning."
             }
         ]
     }
