@@ -1,3 +1,8 @@
+button, p {
+    font-size: xx-large;
+}
+
+
 .flex {
     display: flex;
     flex-direction: column;
@@ -39,6 +44,12 @@ button {
 
 #comment {
     visibility: hidden;
+    font-family: serif;
+    margin-left: 2px;
+    padding-left: 1rem;
+    background-color: lightcyan;
+    border-left: groove blue;
+
 }
 #next {
     visibility: hidden;
