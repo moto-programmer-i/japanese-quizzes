@@ -36,6 +36,21 @@ export class Level {
     questions;
 }
 
+export class Result {
+    /** 
+     * @type{string}
+     */
+    question;
+    /** 
+     * @type{string}
+     */
+    answer;
+    /** 
+     * @type{boolean}
+     */
+    result;
+}
+
 export const LEVELS = [
     {
         level: "easy",
