@@ -16,6 +16,12 @@ h1, h2 {
     align-items: center;
     gap: 5rem;
 }
+.true {
+    background-color: rgb(172, 238, 187);
+}
+.false {
+    background-color: rgb(255, 206, 203);
+}
 
 body {
     width: 100%;
@@ -99,9 +105,3 @@ button.emoji {
     font-family: monospace;
 }
 
-.true {
-    background-color: rgb(172, 238, 187);
-}
-.false {
-    background-color: rgb(255, 206, 203);
-}

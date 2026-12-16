@@ -56,10 +56,8 @@ function start(questions) {
 function showComment(optionIndex) {
     const question = currentQuestions[currentQuestionIndex];
     for (let i = 0; i < OPTIONS_LENGTH; ++i) {
-        // 不正解を非表示
-        if (!question.options[i].c) {
-            setVisibility(optionElements[i], false);
-        }
+        // 答えの色を変更
+        optionElements[i].classList.add(question.options[i].c? CLASS_TRUE : CLASS_FALSE);
 
         // 結果を記録
         if(i == optionIndex) {
@@ -96,11 +94,10 @@ for (let optionElement of optionElements) {
 
 // 次の問題へ遷移する領域の初期化
 nextElement.addEventListener("click", ev => {
-    // 選択肢をすべて表示に戻す
+    // 選択肢の表示を戻す
     for(let i = 0; i < OPTIONS_LENGTH; ++i) {
-        setVisibility(optionElements[i], true);
+        optionElements[i].classList.remove(CLASS_TRUE, CLASS_FALSE);
     }
-    
     
     setVisibility(commentElement, false);
     setVisibility(nextElement, false);
