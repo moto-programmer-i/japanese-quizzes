@@ -72,6 +72,42 @@ export const LEVELS = [
                     {o: "Nice to meet you.", c: true}
                 ],
                 "comment": "Surprisingly, \"どうも。\" has many meanings!"
+            },
+            {
+                "q": "どうも。3",
+                "options": [
+                    {o: "Thanks.", c: true},
+                    {o: "Hi.", c: true},
+                    {o: "Nice to meet you.", c: true}
+                ],
+                "comment": "Surprisingly, \"どうも。\" has many meanings!"
+            },
+            {
+                "q": "どうも。4",
+                "options": [
+                    {o: "Thanks.", c: true},
+                    {o: "Hi.", c: true},
+                    {o: "Nice to meet you.", c: true}
+                ],
+                "comment": "Surprisingly, \"どうも。\" has many meanings!"
+            },
+            {
+                "q": "どうも。5",
+                "options": [
+                    {o: "Thanks.", c: true},
+                    {o: "Hi.", c: true},
+                    {o: "Nice to meet you.", c: true}
+                ],
+                "comment": "Surprisingly, \"どうも。\" has many meanings!"
+            },
+            {
+                "q": "どうも。6",
+                "options": [
+                    {o: "Thanks.", c: true},
+                    {o: "Hi.", c: true},
+                    {o: "Nice to meet you.", c: true}
+                ],
+                "comment": "Surprisingly, \"どうも。\" has many meanings!"
             }
         ]
     },

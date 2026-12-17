@@ -1,5 +1,6 @@
-import { createChild, setDisplay, setVisibility } from "./dom-utils.js";
+import { clearChildren, createChild, setDisplay, setVisibility } from "./dom-utils.js";
 import { LEVELS, Question, Level, Result } from "./quizzes.js";
+import { randomUniques } from "./rand-utils.js";
 
 const OPTIONS_LENGTH = 3;
 const QUESTIONS_LENGTH = 5;
@@ -14,14 +15,16 @@ const commentElement = document.getElementById("comment");
 const nextElement = document.getElementById("next");
 const resultElement = document.getElementById("result");
 const answersElement = document.getElementById("answers");
-const endButton = document.getElementById("end");
-const retryButton = document.getElementById("retry");
 
 /**
  * @type {Question[]}
  */
-let currentQuestions;
+const currentQuestions = [];
 let currentQuestionIndex = 0;
+/**
+ * @type {Level}
+ */
+let currentLevel;
 /**
  * @type {Result[]}
  */
@@ -38,14 +41,24 @@ function setQuestion(question) {
     }
 }
 
+
 /**
  * 
- * @param {Question[]} questions
+ * @param {Level} level
  */
-function start(questions) {
+function start(level) {
     setVisibility(questionElement, true);
-    currentQuestions = questions;
+    
+    currentLevel = level;
     currentQuestionIndex = 0;
+    // https://jsben.ch/7QyI1
+    currentQuestions.length = 0;
+
+    // ランダムで問題を選択
+    const questionIndexes = randomUniques(0, level.questions.length, QUESTIONS_LENGTH);
+    for(let i = 0; i < questionIndexes.length; ++i) {
+        currentQuestions.push(level.questions[questionIndexes[i]]);
+    }
     setQuestion(currentQuestions[currentQuestionIndex]);
 }
 
@@ -80,7 +93,7 @@ for(let level of LEVELS) {
     const levelButton = createChild(levelsElement, "button");
     levelButton.textContent = level.level;
     levelButton.addEventListener("click", ev => {
-        start(level.questions)
+        start(level);
     });
 }
 
@@ -117,7 +130,17 @@ nextElement.addEventListener("click", ev => {
         }
         setVisibility(resultElement, true);
     }
-    
+});
+
+// 同じ難易度でリトライ
+resultElement.addEventListener("click", ev => {
+    setVisibility(resultElement, false);
+
+    // 結果を消す
+    clearChildren(answersElement);
+    results.length = 0;
+
+    start(currentLevel);
 });
 
 
