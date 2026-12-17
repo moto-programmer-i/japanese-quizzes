@@ -10,7 +10,7 @@ h1, h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 50px;
+    gap: 40px;
 }
 .flex-row {
     display: flex;
@@ -22,6 +22,10 @@ h1, h2 {
 }
 .false {
     background-color: rgb(255, 206, 203);
+}
+
+.clickable {
+    box-shadow: 0px 0px 12px 4px gray inset;
 }
 
 body {
@@ -49,6 +53,7 @@ button.emoji {
     background-color: transparent;
     border: transparent;
     box-shadow: none;
+    font-size: xxx-large;
 }
 
 #question {
